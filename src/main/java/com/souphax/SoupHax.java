@@ -30,7 +30,7 @@ public class SoupHax extends MeteorAddon {
 
     @Override
     public GithubRepo getRepo() {
-        return new GithubRepo("avalon1an", "souphax"); 
+        return new GithubRepo("avalon1an", "souphax"); // update if repo renamed
     }
 
     @Override

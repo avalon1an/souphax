@@ -12,7 +12,7 @@ public class QuoteManager {
         Path.of(System.getProperty("user.dir"), "config", "souphax");
     private static final Path FILE = DIR.resolve("quotes.txt");
 
-    private final List<String> quotes = new ArrayList<>();
+    private final List<String> fileQuotes = new ArrayList<>();
     private final Random random = new Random();
 
     private long lastModified = -1;
@@ -44,34 +44,47 @@ public class QuoteManager {
 
     public void reload() {
         try {
-            quotes.clear();
+            fileQuotes.clear();
             lastModified = Files.getLastModifiedTime(FILE).toMillis();
             for (String line : Files.readAllLines(FILE)) {
                 String trimmed = line.trim();
-                if (!trimmed.isEmpty()) quotes.add(trimmed);
+                if (!trimmed.isEmpty()) fileQuotes.add(trimmed);
             }
-            System.out.println("[souphax] loaded " + quotes.size() + " quotes");
+            System.out.println("[souphax] loaded " + fileQuotes.size() + " file quotes");
         } catch (IOException e) {
             System.out.println("[souphax] failed to load quotes: " + e);
         }
     }
 
-    public List<String> getQuotes() {
-        return quotes;
+    public List<String> getFileQuotes() {
+        return fileQuotes;
     }
 
-    public String next() {
+    public String next(List<String> guiQuotes) {
         reloadIfChanged();
-        if (quotes.isEmpty()) return null;
-        if (quotes.size() == 1) return quotes.get(0);
+
+        List<String> pool = new ArrayList<>(fileQuotes);
+        if (guiQuotes != null) {
+            for (String q : guiQuotes) {
+                String t = q == null ? "" : q.trim();
+                if (!t.isEmpty()) pool.add(t);
+            }
+        }
+
+        if (pool.isEmpty()) return null;
+        if (pool.size() == 1) return pool.get(0);
 
         String choice;
         int attempts = 0;
         do {
-            choice = quotes.get(random.nextInt(quotes.size()));
+            choice = pool.get(random.nextInt(pool.size()));
         } while (choice.equals(lastPicked) && ++attempts < 5);
 
         lastPicked = choice;
         return choice;
+    }
+
+    public String next() {
+        return next(null);
     }
 }

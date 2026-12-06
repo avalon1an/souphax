@@ -13,8 +13,6 @@ public class ChatSendMixin {
 
     @ModifyVariable(method = "sendChatMessage", at = @At("HEAD"), argsOnly = true)
     private String souphax$appendQuote(String content) {
-        System.out.println("[souphax] mixin saw: " + content);
-
         if (SoupHax.QUOTES == null) return content;
         if (content == null || content.isEmpty()) return content;
 
@@ -22,7 +20,7 @@ public class ChatSendMixin {
         if (module == null || !module.isActive()) return content;
         if (module.skipCommands.get() && content.startsWith("/")) return content;
 
-        String quote = SoupHax.QUOTES.next();
+        String quote = SoupHax.QUOTES.next(module.guiQuotes.get());
         if (quote == null) return content;
 
         String combined = content + module.separator.get() + quote;
