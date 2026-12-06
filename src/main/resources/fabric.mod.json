@@ -1,0 +1,20 @@
+{
+    "schemaVersion": 1,
+    "id": "souphax",
+    "version": "1.0.0",
+    "name": "SoupHax",
+    "description": "SoupHax — Meteor Client modules for Constantiam.",
+    "authors": ["Avalon1an"],
+    "environment": "client",
+    "entrypoints": {
+        "meteor": ["com.souphax.SoupHax"]
+    },
+    "mixins": [
+        "souphax.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~1.21.11",
+        "meteor-client": "*"
+    }
+}
