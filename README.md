@@ -1,5 +1,5 @@
 # souphax
-An epic soup client.
+An epic soup meteor client addon.
 
 Enables infinite soupage
 
