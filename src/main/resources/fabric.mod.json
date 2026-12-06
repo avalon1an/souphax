@@ -3,7 +3,7 @@
     "id": "souphax",
     "version": "1.0.0",
     "name": "SoupHax",
-    "description": "SoupHax — Meteor Client modules for Constantiam.",
+    "description": "SoupHax — Epic Soup Client.",
     "authors": ["Avalon1an"],
     "environment": "client",
     "entrypoints": {
